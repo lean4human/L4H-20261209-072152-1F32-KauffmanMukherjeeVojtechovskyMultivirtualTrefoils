@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-072152-1F32-KauffmanMukherjeeVojtechovskyMultivirtualTrefoils",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha,\\beta,\\gamma$ be three pairwise distinct virtual-crossing types. The two unoriented diagrams in Figure 11 have the same trefoil shadow and no classical crossings. In the left diagram all three crossings have type $\\alpha$. In the right diagram the upper-left, upper-right and bottom crossings have types $\\alpha,\\beta,\\gamma$, respectively.\n\nAre the two diagrams equivalent as multi-virtual knots? The left diagram represents the unknot, so this also asks whether the right diagram represents the unknot.",
+          "title": "Equivalence of the multi-virtual trefoils in Figure 11 (Kauffman–Mukherjee–Vojtěchovský, Problem 3.2)",
+          "value": "The two diagrams have the same virtual projection, which represents the unknot. The question tests whether retaining three distinct crossing types can distinguish the right-hand diagram from the unknot."
+        },
+        "zh": {
+          "statement": "设 $\\alpha,\\beta,\\gamma$ 为两两不同的虚交叉类型。图 11 的两个无向结图具有相同的三叶形投影，且都没有经典交叉。左图的三个交叉均为 $\\alpha$ 型。右图的左上、右上和下方交叉依次为 $\\alpha,\\beta,\\gamma$ 型。\n\n这两个图作为多虚结是否等价？左图表示平凡结，因此原题也可表述为右图是否表示平凡结。",
+          "title": "图 11 中两个多虚三叶结图的等价性（Kauffman–Mukherjee–Vojtěchovský 问题 3.2）",
+          "value": "两个图的虚投影相同，且都表示平凡结。原题检验保留三种不同的虚交叉类型能否使右图与平凡结相区别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis H. Kauffman",
+          "Sujoy Mukherjee",
+          "Petr Vojtěchovský"
+        ],
+        "locator": "arXiv:2504.09368v1, printed p. 10, Problem 3.2, and printed p. 11, Figure 11.",
+        "path": "README.md",
+        "prior_credit": "The authors note in Problem 3.2 that Figure 11 left represents the unknot. Remark 6.1 records that the status of Figure 11 right is open in the cited version.",
+        "revision": "02f1ae1a200ee3a2f8d93a06f093630fef1cbfe5",
+        "sha256": "352935dcb7254d64e63ce83129fc41ed2720ad4c9ef2201ffefa15124fa48cb3"
+      },
+      "state": "preparing",
+      "target_digest": "5a6bd9f57b3240bf05cf2aaba056d4c95000df5176350d37ef8899edcec3fa3d"
+    }
+  }
 }
