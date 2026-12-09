@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A cyclic shift in the starting vertex, reversal of traversal and insertion of regular vertices preserve the marked trace, so they change neither source input.",
+      "clause": "figure_11_diagrams",
+      "conclusion": "The two calls to mvFigure11 pick the exact marked planar diagrams whose equivalence is queried.",
+      "definitions": "Each drawing is one unoriented closed curve with the marked crossing positions of Figure 11. The polygon has the central triangle and the three outer arcs with the same cyclic order of branches.",
+      "dependencies": "Figure 11, printed page 11, and the closed-edge, validity and label definitions at Target.lean lines 7–40 and 75–85.",
+      "hypotheses": "Both inputs have a common shadow and zero classical crossings. The three locations are all label 0 on the left and are labels 0, 1 and 2 in upper-left, upper-right and lower order on the right.",
+      "nonvacuity": "Exact real-rational calculations give the three transverse double points (-2, 1), (2, 1) and (0, -2), with no other or triple intersection and no vertex on an edge interior.",
+      "quantifiers": "The question singles out the two drawings in Figure 11 for each given triple of distinct types. It does not quantify over all diagrams of a trefoil shadow.",
+      "scope_and_credit": "The drawing and coloring are due to Louis H. Kauffman, Sujoy Mukherjee and Petr Vojtěchovský, arXiv:2504.09368v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The crossing condition is vacuous on a crossing-free replaced arc, as the paper requires. A bare loop or multiple self-crossings on the replaced arc are permitted if all its crossings have the chosen type.",
+      "clause": "all_equivalence_moves",
+      "conclusion": "Each polygonal step is a paper move. For the converse, the finite crossing neighborhoods and embedded strips along arcs permit polygonal representatives with the same incidence and cyclic orders. For a detour, choose the same polygonal complement on both sides and put vertices at the cut points. Different choices of representatives are connected by planar isotopy.",
+      "definitions": "Isotopy uses a continuous family of plane homeomorphisms starting at the identity, carrying the marked trace. A detour shares the complementary path and requires the same type at every crossing involving either version of the replaced arc, including its self-crossings.",
+      "dependencies": "Printed pp. 2–3 give the definition of equivalence and detours. Proposition 2.1 and Theorem 2.2 on p. 4 give the generators.",
+      "hypotheses": "Step endpoints must be generic closed polygons. The shared cut points are ordinary vertices and the unaffected complementary path retains its self-crossing labels.",
+      "nonvacuity": "One may subdivide a regular segment of the all-0 drawing and use that segment as the fixed complement. Detouring the rest to a two-edge arc with disjoint interior gives a crossing-free triangle.",
+      "quantifiers": "Every step may use any planar ambient isotopy or any allowable cut and replacement arc, at any one of the three types. The closure permits a finite sequence of steps.",
+      "scope_and_credit": "The allowed moves are the authors' Section 2 theory for unoriented multi-virtual knots. Section 3.1's optional retypings do not enter this move relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With exactly three types the color map is a bijection. With more types, collisions in the projection preserve uniformity and leave the prescribed three endpoint labels distinct.",
+      "clause": "type_and_classical_reduction",
+      "conclusion": "Classical Reidemeister I, II and III project to the monochromatic virtual moves v1, v2 and mv3. Proposition 2.1 makes each a detour. Conversely, embedding the three colors into T sends every purely virtual move directly to an allowed move in T.",
+      "definitions": "Map α, β, γ to 0, 1, 2 respectively and every other type to 0. Replace each classical crossing by a 0 crossing, preserving its underlying shadow.",
+      "dependencies": "Theorem 2.5, printed pp. 6–8, supports merging auxiliary types. Figure 3 and Proposition 2.1, p. 4, justify replacing classical moves by monochromatic detours.",
+      "hypotheses": "All endpoint crossings are virtual. Ordinary isotopies preserve the projected markings. For each detour, uniformity on the replaced arc and equality of the labels on the shared rest survive the projection.",
+      "nonvacuity": "The values 0, 1 and 2 are three distinct elements of Fin 3. Fig. 11 right uses every one of them, while the left uses only the first.",
+      "quantifiers": "For any type set T with the prescribed distinct triple, both endpoints use the same embedding of Fin 3 into T. An arbitrary finite move sequence in that T can be projected to Fin 3.",
+      "scope_and_credit": "The authors give the paper move generators and the type-merging observation. The projection also applying to classical crossings is the explicit correspondence argument used for this formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-zero sequence identifies a diagram with itself. The two marked input diagrams are distinct, so a reflexivity proof cannot identify them.",
+      "clause": "equivalence_question",
+      "conclusion": "The target asserts that the drawings are equivalent, which is the positive assertion asked about in Problem 3.2. Since the left diagram represents the unknot, this tests triviality of the right diagram.",
+      "definitions": "Relation.EqvGen is the equivalence closure of mvStep. It allows reflexivity, inverses and concatenation, as a finite sequence of the reversible paper moves does.",
+      "dependencies": "Problem 3.2 on printed page 10 gives the question and the unknot observation. Remark 6.1 on p. 21 records that the status of the right-hand knot is open in v1.",
+      "hypotheses": "The displayed endpoints are the all-α and pairwise-distinct labeled diagrams. No a priori bound on intermediate crossing counts or number of moves is imposed.",
+      "nonvacuity": "The source already gives the all-α unknot case. That case leaves a genuine equivalence test involving the three distinct labels on the right-hand endpoint.",
+      "quantifiers": "The proposition compares the two fixed diagrams by existence of an equivalence derivation. The underlying number of moves is unrestricted and finite.",
+      "scope_and_credit": "Problem 3.2 is by Kauffman, Mukherjee and Vojtěchovský. The Figure 13 classification remark and Figure 14's distinct pair are separate questions in Section 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e5bbbce5011bbbef52625faf10227b6088c9e38cd3d0170fd5358d447744924",
+  "repository": "lean4human/L4H-20261209-072152-1F32-KauffmanMukherjeeVojtechovskyMultivirtualTrefoils",
+  "reviewer_operation": "site-review-icKI60qUG4cvwlPk1zB8dSxoS7WwyfACr_4zaI2Y9uA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 3.2 asks the equivalence of the two Figure 11 diagrams for three distinct types in a common set. The marked planar graph, the exact labels, the unoriented single component, and the full move relation are each covered. Auxiliary types can be merged into α, and classical moves become all-α virtual detours after forgetting classical crossing information. A three-type detour sequence lifts by embedding the labels in the source type set. Passing to polygons preserves the planar crossing data and each detour via common polygonal choices for its fixed complement. The resulting Lean proposition asserts the equality of the two knot classes. The left drawing represents the unknot, and Remark 6.1 confirms that the right-hand case is unresolved in the cited version.",
+  "source_digest": "352935dcb7254d64e63ce83129fc41ed2720ad4c9ef2201ffefa15124fa48cb3",
+  "target_id": "proposition"
+}
